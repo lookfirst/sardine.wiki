@@ -1,2 +1,2 @@
-* [UsageGuide](UsageGuide)
-* [SardineTask](SardineTask)
+* [UsageGuide](wiki/UsageGuide)
+* [SardineTask](wiki/SardineTask)
