@@ -3,6 +3,17 @@
 Sardine is a next generation WebDAV client for Java. It is intended to be simple to use and does not implement the full WebDAV client specification (although a good amount is covered). Instead, the goal is to provide methods for most use case scenarios when working with a webdav server. The code needs to run as fast as possible and use the latest released Apache [HttpComponents](http://hc.apache.org).
 
 ## Usage
+
+### Maven
+
+```
+<dependency>
+  <groupId>com.github.lookfirst</groupId>
+  <artifactId>sardine</artifactId>
+  <version>5.0</version>
+</dependency>
+```
+
 ### Factory
 To use Sardine, you first call ```SardineFactory.begin()``` or if you have HTTP authentication enabled on your webdav server: ```SardineFactory.begin(username, password)```. This will give you an instance of the Sardine interface. Note: once you ```begin()``` with a username/password, all method calls on the Sardine interface will use that same credentials. 
 
