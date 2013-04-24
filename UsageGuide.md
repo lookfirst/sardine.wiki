@@ -58,7 +58,7 @@ When enabling preemptive authentication using ```Sardine.enablePreemptiveAuthent
 ### Compression
 GZIP compression can be enabled using ```Sardine.enableCompression()```. To disable the use from subsequent requests, use ```Sardine.disableCompression```.
 
-### API
+## API
 Below is the list of methods on the Sardine interface and example of how to use them. Each of these methods throw generic I/O exceptions or a ```SardineException``` for an unexpected server response code. ```SardineException``` has both the status code and message of the HTTP error response.
 
 ***
