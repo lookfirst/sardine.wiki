@@ -114,6 +114,8 @@ sardine.put("http://yourdavserver.com/adirectory/nameOfFile.jpg", fis);
 
 Optionally, you may specify a Content-Type header value. Optionally, an Expect: Continue header is added to receive a possible error by the server before any data is sent. 
 
+See the note above about preemptive authentication if your server requires authentication and you are seeing errors.
+
 ### ```void delete(String url)```
 
 This uses HTTP PUT to delete a resource on a webdav server. Most likely you will want
