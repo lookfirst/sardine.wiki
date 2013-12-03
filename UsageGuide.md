@@ -53,6 +53,8 @@ Sardine uses the HttpComponents [ThreadSafeClientConnManager](http://hc.apache.o
 When passing credentials to the client using ```Sardine.setCredentials(String username, String password)```, the authentication scope is configured for ```Basic```, ```Digest``` and ```NTLM``` authentication to respond to the challenge of the server.
 
 ### Preemptive Authentication
+If you are using streaming `put()` and the server is requiring you to authenticate first, then you most likely will need to enable [preemptive authentication](hc.apache.org/httpcomponents-client-4.3.x/tutorial/html/authentication.html#d5e704) so that the `HttpClient` sends authentication with every request.
+
 When enabling preemptive authentication using ```Sardine.enablePreemptiveAuthentication(String host)```, sending an authentication header before any challenge received by the server. Only the ```Basic``` scheme is supported and a authentication failure is thrown when the server requests a different authentication scheme such as ```Digest```. To disable the use from subsequent requests, use ```Sardine.disablePreemptiveAuthentication```.
 
 ### Compression
