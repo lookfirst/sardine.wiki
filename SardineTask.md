@@ -16,7 +16,7 @@ The sardine element also takes a port number.
 <project name="sardineTask" basedir=".">
 
 	<target name="init">
-		<typedef resource="com/googlecode/sardine/ant/sardinetask.xml">
+		<typedef resource="com/github/sardine/ant/sardinetask.xml">
 			<classpath>
 				<fileset dir="./target">
 					<include name="sardine.jar"/>
