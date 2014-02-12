@@ -24,7 +24,7 @@ To use Sardine, you first call ```SardineFactory.begin()``` or if you have HTTP 
 Alternatively you can also directly instantiate the [SardineImpl](https://github.com/lookfirst/sardine/blob/master/src/main/java/com/github/sardine/impl/SardineImpl.java) class with the option to pass your own preconfigured [HttpClient](http://hc.apache.org/httpcomponents-client-ga/httpclient/xref/org/apache/http/client/HttpClient.html) instance.
 
 ### SSL
-By default, Sardine uses [SSLSocketFactory.getSocketFactory()](http://hc.apache.org/httpcomponents-client/httpclient/xref/org/apache/http/conn/ssl/SSLSocketFactory.html) to support HTTPS requests. For customized SSL use, you can override a ```SardineImpl#createDefaultSecureSocketFactory()``` or provide your own configured HTTP client instance. 
+By default, Sardine uses [SSLSocketFactory.getSocketFactory()](http://hc.apache.org/httpcomponents-client-4.3.x/httpclient/apidocs/org/apache/http/conn/ssl/SSLSocketFactory.html) to support HTTPS requests. For customized SSL use, you can override a ```SardineImpl#createDefaultSecureSocketFactory()``` or provide your own configured HTTP client instance. 
 
 ```java
 String keyStoreFilename = "/tmp/mystore";
@@ -49,13 +49,13 @@ For customized proxy use, you can pass a [ProxySelector](http://docs.oracle.com/
 If you would like to specify a port number to connect different from port 80 (HTTP) and 443 (HTTPS), just must override ```SardineImpl#createDefaultSchemeRegistry()``` or provide your own configured HTTP client instance by instantiating ```SardineImpl#SardineImpl(org.apache.http.impl.client.AbstractHttpClient)``` directly.
 
 ### Threading
-Sardine uses the HttpComponents [ThreadSafeClientConnManager](http://hc.apache.org/httpcomponents-client/httpclient/apidocs/org/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager.html). This means that you can safely use an instance of Sardine in a multithreaded environment. However, be aware that the default values for [ThreadSafeClientConnManager](http://hc.apache.org/httpcomponents-client-ga/httpclient/xref/org/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager.html) may not support enough concurrency for your environment. Therefore, it is probably safer to just call ```begin()``` each time you want to call methods on Sardine. If enough demand warrants it, I'd consider providing a way to tune these values.
+Sardine uses the HttpComponents [ThreadSafeClientConnManager](http://hc.apache.org/httpcomponents-client-4.3.x/httpclient/apidocs/org/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager.html). This means that you can safely use an instance of Sardine in a multithreaded environment. However, be aware that the default values for [ThreadSafeClientConnManager](http://hc.apache.org/httpcomponents-client-4.3.x/httpclient/apidocs/org/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager.html) may not support enough concurrency for your environment. Therefore, it is probably safer to just call ```begin()``` each time you want to call methods on Sardine. If enough demand warrants it, I'd consider providing a way to tune these values.
 
 ### Authentication
 When passing credentials to the client using ```Sardine.setCredentials(String username, String password)```, the authentication scope is configured for ```Basic```, ```Digest``` and ```NTLM``` authentication to respond to the challenge of the server.
 
 ### Preemptive Authentication
-If you are using streaming `put()` and the server is requiring you to authenticate first, then you most likely will need to enable [preemptive authentication](hc.apache.org/httpcomponents-client-4.3.x/tutorial/html/authentication.html#d5e704) so that the `HttpClient` sends authentication with every request.
+If you are using streaming `put()` and the server is requiring you to authenticate first, then you most likely will need to enable [preemptive authentication](http://hc.apache.org/httpcomponents-client-4.3.x/tutorial/html/authentication.html#d5e704) so that the `HttpClient` sends authentication with every request.
 
 When enabling preemptive authentication using ```Sardine.enablePreemptiveAuthentication(String host)```, sending an authentication header before any challenge received by the server. Only the ```Basic``` scheme is supported and a authentication failure is thrown when the server requests a different authentication scheme such as ```Digest```. To disable the use from subsequent requests, use ```Sardine.disablePreemptiveAuthentication```.
 
