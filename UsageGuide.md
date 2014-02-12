@@ -65,6 +65,8 @@ GZIP compression can be enabled using ```Sardine.enableCompression()```. To disa
 ## API
 Below is the list of methods on the Sardine interface and example of how to use them. Each of these methods throw generic I/O exceptions or a ```SardineException``` for an unexpected server response code. ```SardineException``` has both the status code and message of the HTTP error response.
 
+Please note, this is not a comprehensive list. There is many variations with different constructors. Consult the javadocs, source code or use your IDE to explore the API to find the method you need.
+
 ***
 
 ### ```List<DavResource> list(String url, int depth)```
