@@ -130,7 +130,7 @@ Sardine sardine = SardineFactory.begin("username", "password");
 sardine.delete("http://yourdavserver.com/adirectory/nameOfFile.jpg");
 ```
 
-### ```javavoid createDirectory(String url)```
+### ```void createDirectory(String url)```
 
 This creates a directory on the remote server.
 
