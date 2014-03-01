@@ -12,11 +12,11 @@ Sardine lives in the [Central Repository](http://search.maven.org/#search%7Cga%7
 <dependency>
   <groupId>com.github.lookfirst</groupId>
   <artifactId>sardine</artifactId>
-  <version>5.0.3</version>
+  <version>5.1</version>
 </dependency>
 ```
 
-Performing a release is done with: `mvn deploy -DperformRelease=true`
+Performing a release is done with: `mvn clean deploy; mvn release:clean; mvn release:prepare; mvn release:perform`
 
 ### Factory
 To use Sardine, you first call ```SardineFactory.begin()``` or if you have HTTP authentication enabled on your webdav server: ```SardineFactory.begin(username, password)```. This will give you an instance of the Sardine interface. Note: once you ```begin()``` with a username/password, all method calls on the Sardine interface will use that same credentials. 
