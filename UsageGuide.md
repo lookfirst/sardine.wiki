@@ -21,7 +21,7 @@ Performing a release is done with: `mvn clean deploy; mvn release:clean; mvn rel
 ### Factory
 To use Sardine, you first call ```SardineFactory.begin()``` or if you have HTTP authentication enabled on your webdav server: ```SardineFactory.begin(username, password)```. This will give you an instance of the Sardine interface. Note: once you ```begin()``` with a username/password, all method calls on the Sardine interface will use that same credentials. 
 
-Alternatively you can also directly instantiate the [SardineImpl](https://github.com/lookfirst/sardine/blob/master/src/main/java/com/github/sardine/impl/SardineImpl.java) class with the option to pass your own preconfigured [HttpClient](http://hc.apache.org/httpcomponents-client-ga/httpclient/xref/org/apache/http/client/HttpClient.html) instance.
+Alternatively you can also directly instantiate the [SardineImpl](https://github.com/lookfirst/sardine/blob/master/src/main/java/com/github/sardine/impl/SardineImpl.java) class with the option to pass your own preconfigured [HttpClientBuilder](http://hc.apache.org/httpcomponents-client-ga/httpclient/xref/org/apache/http/impl/client/HttpClientBuilder.html) instance.
 
 ### SSL
 By default, Sardine uses [SSLSocketFactory.getSocketFactory()](http://hc.apache.org/httpcomponents-client-4.3.x/httpclient/apidocs/org/apache/http/conn/ssl/SSLSocketFactory.html) to support HTTPS requests. For customized SSL use, you can override a ```SardineImpl#createDefaultSecureSocketFactory()``` or provide your own configured HTTP client instance. 
@@ -46,7 +46,7 @@ Sardine sardine = new SardineImpl() {
 For customized proxy use, you can pass a [ProxySelector](http://docs.oracle.com/javase/7/docs/api/java/net/ProxySelector.html) into the methods on ```SardineFactory```.
 
 ### Ports
-If you would like to specify a port number to connect different from port 80 (HTTP) and 443 (HTTPS), just must override ```SardineImpl#createDefaultSchemeRegistry()``` or provide your own configured HTTP client instance by instantiating ```SardineImpl#SardineImpl(org.apache.http.impl.client.AbstractHttpClient)``` directly.
+If you would like to specify a port number to connect different from port 80 (HTTP) and 443 (HTTPS), just must override ```SardineImpl#createDefaultSchemeRegistry()``` or provide your own configured HTTP client instance by instantiating ```SardineImpl#SardineImpl(org.apache.http.impl.client.HttpClientBuilder)``` directly.
 
 ### Threading
 Sardine uses the HttpComponents [ThreadSafeClientConnManager](http://hc.apache.org/httpcomponents-client-4.3.x/httpclient/apidocs/org/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager.html). This means that you can safely use an instance of Sardine in a multithreaded environment. However, be aware that the default values for [ThreadSafeClientConnManager](http://hc.apache.org/httpcomponents-client-4.3.x/httpclient/apidocs/org/apache/http/impl/conn/tsccm/ThreadSafeClientConnManager.html) may not support enough concurrency for your environment. Therefore, it is probably safer to just call ```begin()``` each time you want to call methods on Sardine. If enough demand warrants it, I'd consider providing a way to tune these values.
