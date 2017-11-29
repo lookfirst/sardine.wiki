@@ -12,7 +12,7 @@ Sardine lives in the [Central Repository](http://search.maven.org/#search%7Cga%7
 <dependency>
   <groupId>com.github.lookfirst</groupId>
   <artifactId>sardine</artifactId>
-  <version>5.7</version>
+  <version>5.8</version>
 </dependency>
 ```
 
