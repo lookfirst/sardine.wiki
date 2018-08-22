@@ -181,10 +181,10 @@ Map<String,String> addProps = new HashMap<String,String>(2);
 addProps.put("author", "J. Diamond");
 addProps.put("title", "The Third Chimpanzee");
 
-sardine.setCustomProps(someURL, addProps, null)
+sardine.setCustomProps(someUrl, addProps, null);
 
 // 2. Retrieve custom properties on a resource:
-List<DavResource> resources = sardine.getResources(someURL)
+List<DavResource> resources = sardine.getResources(someUrl);
 
 for (DavResource resource : resources) {
     Map<String,String> customProps = resource.getCustomProps();
@@ -200,5 +200,5 @@ updateProps.put("author", "Jared Diamond");
 List<String> removeProps = new ArrayList<String>(1);
 removeProps.add("title");
 
-sardine.setCustomProps(someURL, updateProps, removeProps)
+sardine.setCustomProps(someUrl, updateProps, removeProps);
 ```
