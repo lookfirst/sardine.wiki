@@ -12,7 +12,7 @@ Sardine lives in the [Central Repository](https://oss.sonatype.org) now.
 <dependency>
   <groupId>com.github.lookfirst</groupId>
   <artifactId>sardine</artifactId>
-  <version>5.9</version>
+  <version>5.10</version>
 </dependency>
 ```
 
