@@ -41,6 +41,55 @@ Sardine sardine = new SardineImpl() {
 	}			
 };
 ```
+Because SSLSocketFactory is Deprecated, it is recommended to use SSLConnectionSocketFactory. For example, you can use the following code to test:
+```java
+import com.github.sardine.DavResource;
+import com.github.sardine.Sardine;
+import com.github.sardine.impl.SardineImpl;
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
+import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
+import org.apache.http.ssl.SSLContexts;
+import org.junit.jupiter.api.Test;
+
+
+import javax.net.ssl.SSLContext;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.security.*;
+import java.security.cert.CertificateException;
+import java.util.List;
+
+public class SardineTest {
+    
+    @Test
+    public void cloudWebdavTest2() throws IOException, KeyStoreException, CertificateException, NoSuchAlgorithmException, UnrecoverableKeyException, KeyManagementException {
+
+        String keyStoreFilename = "/tmp/keystore.jks"; // replace the value with your jks path
+        File keystoreFile = new File(keyStoreFilename);
+        FileInputStream fis = new FileInputStream(keystoreFile);
+        KeyStore keyStore = KeyStore.getInstance(KeyStore.getDefaultType()); // JKS
+        keyStore.load(fis, "your password for keystore".toCharArray());
+        SSLContext sslcontext = SSLContexts.custom()
+                .loadTrustMaterial(keyStore, new TrustSelfSignedStrategy())
+                .build();
+
+        final SSLConnectionSocketFactory socketFactory = new SSLConnectionSocketFactory(sslcontext);
+
+        Sardine sardine = new SardineImpl("your username for webdav server", "your password for webdav server") {
+            @Override
+            protected SSLConnectionSocketFactory createDefaultSecureSocketFactory() {
+                return socketFactory;
+            }
+        };
+        List<DavResource> resources = sardine.list("http://your webdave server");
+        for (DavResource res : resources)
+        {
+            System.out.println(res);
+        }
+    }
+}
+```
 
 ### Proxy
 For customized proxy use, you can pass a [ProxySelector](http://docs.oracle.com/javase/7/docs/api/java/net/ProxySelector.html) into the methods on ```SardineFactory```.
