@@ -6,7 +6,7 @@ Sardine is a next generation WebDAV client for Java. It is intended to be simple
 
 ### Maven
 
-Sardine lives in the [Central Repository](https://oss.sonatype.org) now.
+Sardine lives in the [Central Repository](https://central.sonatype.com/artifact/com.github.lookfirst/sardine) now.
 
 ```
 <dependency>
